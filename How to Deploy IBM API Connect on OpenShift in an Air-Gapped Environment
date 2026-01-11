@@ -1,0 +1,20 @@
+How to Deploy IBM API Connect on OpenShift in an Air-Gapped Environment
+
+This technical note provides a comprehensive, step-by-step guide to deploying IBM API Connect on Red Hat OpenShift Container Platform (OCP) in an air-gapped (disconnected) environment. The guide is based on the provided deployment notes, supplemented with standard IBM practices for air-gapped installations of API Connect. In air-gapped setups, images are mirrored from the internet to a local filesystem or registry on an external host, transferred to the air-gapped network, and then pushed to an internal registry accessible by the OCP cluster.
+Assumptions:
+•	An OpenShift cluster (version 4.8 or later recommended) is already installed in the air-gapped environment.
+•	You have an external host (e.g., Ubuntu VM on AWS) with internet access for mirroring.
+•	You have an internal host (bastion) in the air-gapped network with access to the OCP cluster and an internal container registry.
+•	Transfer mechanism (e.g., S3 bucket, USB drive, or secure file transfer) to move files from external to internal host.
+•	IBM entitlement key for accessing container images (obtain from IBM Container Library).Key Concepts:
+•	CASE (Container Application Software for Enterprises): Bundles for mirroring IBM software.
+•	Mirroring to Filesystem: Pulls images to a local directory for transfer.
+•	Internal Registry. (Using local JFrog).
+•	Catalog Sources: Enable operators in OCP's OperatorHub.
+
+The process is divided into external (internet-connected) and internal (air-gapped) phases.
+Phase 1: Prepare the External Host and Mirror Images
+1.1 Connect to external host (like ec2 instance in aws ot external laptop) .
+1.2 Install Prerequisites
+
+
